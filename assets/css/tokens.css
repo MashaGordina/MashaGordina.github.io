@@ -1,0 +1,78 @@
+/*
+  Design tokens taken from the Figma file "Website_Gorina_design".
+  Desktop reference frame: 1728px wide. Mobile reference frame: 402px wide.
+  Sizes scale fluidly between 768px and 1728px; below 768px the agreed
+  mobile sizes apply (body 16px, tabs/footer 14px, name 28px).
+*/
+:root {
+  /* ---------- Colours ---------- */
+  --color-bg: #f6efe6;          /* page background (cream) */
+  --color-accent: #8d313a;      /* burgundy: headings, bands, active states */
+  --color-link: #22679a;        /* email link on Home (Figma #3280B4 darkened for WCAG AA contrast on cream) */
+  --color-surface: #ffffff;     /* header, footer, pills, cards */
+  --color-text: #000000;
+  --color-text-inverse: #ffffff;
+  --color-text-muted: rgba(0, 0, 0, 0.56);   /* footer text: Figma 35% darkened for readability (≈ #707070, 4.9:1 on white, WCAG AA) */
+  --color-rule: rgba(0, 0, 0, 0.25);          /* footer divider */
+  --color-focus: var(--color-accent);
+  --color-focus-inverse: #ffffff;
+
+  /* ---------- Font families ---------- */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-serif: "Crimson Text", Georgia, "Times New Roman", serif;
+  --font-display-italic: "Playfair Display", Georgia, "Times New Roman", serif;
+
+  /* ---------- Font weights (Inter) ---------- */
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+
+  /* ---------- Font sizes ----------
+     clamp(mobile, fluid, desktop); fluid part reaches the min at 768px
+     and the max at 1728px. */
+  --fs-body: clamp(16px, calc(12.8px + 0.4167vw), 20px);
+  --fs-small: clamp(14px, calc(9.2px + 0.625vw), 20px);      /* research tabs, mobile footer */
+  --fs-logo: clamp(20px, calc(7.2px + 1.6667vw), 36px);
+  --fs-name: clamp(28px, calc(3.75vw - 0.8px), 64px);
+
+  /* ---------- Line heights ---------- */
+  --lh-body: 2;          /* Figma body text */
+  --lh-ui: 1.533;        /* Figma navigation / headings */
+  --lh-tight: 1.2667;    /* Figma email + pills (126.655%) */
+
+  /* ---------- Spacing ----------
+     --u is one Figma desktop pixel at 1728px; it shrinks with the
+     viewport but never below 0.6px, so mobile spacing stays generous
+     relative to the larger mobile text. */
+  --u: clamp(0.6px, 0.05787vw, 1px);
+  --gutter: clamp(20px, 7vw, 121px);           /* content inset: 121px @1728 */
+  --nav-inset: clamp(16px, 2.43vw, 42px);      /* header inset: 42px @1728 */
+  --page-max: 1728px;
+  --date-col: calc(225 * var(--u));            /* date column in timelines */
+
+  /* ---------- Shapes ---------- */
+  --radius: 11px;
+  --border: 1px solid #000000;
+
+  /* ---------- Header ---------- */
+  --header-height: clamp(56px, calc(111 * var(--u)), 111px);
+
+  /* ---------- Space between the end of the main content and the footer ----------
+     125px at 1728px, scaling with the page (75px at <=1036px); 40px on mobile.
+     Used by one shared rule in layout.css for every page. */
+  --content-end-gap: calc(125 * var(--u));
+
+  /* ---------- Breakpoints (reference only; used in media queries) ----------
+     mobile  : < 768px
+     compact : < 1024px (header switches to menu button)
+  */
+}
+
+@media (max-width: 767.98px) {
+  :root {
+    --content-end-gap: 40px;     /* Outreach & Programs on mobile */
+  }
+}

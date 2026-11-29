@@ -1,0 +1,600 @@
+/* Page-specific layout. Vertical rhythm follows the Figma desktop frame
+   (values in Figma px multiplied by --u). */
+
+/* =========================================================
+   Home
+   ========================================================= */
+.home-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr;   /* extra photo height goes below the pills */
+  grid-template-areas:
+    "text  photo"
+    "pills photo";
+  align-items: start;
+  column-gap: calc(48 * var(--u));
+  padding-top: calc(75 * var(--u));
+}
+
+.home-intro__text {
+  grid-area: text;
+}
+
+.home-intro__name {
+  font-family: var(--font-serif);
+  font-size: var(--fs-name);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-accent);
+}
+
+.home-intro__role {
+  margin-top: calc(68 * var(--u));
+  font-family: var(--font-display-italic);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--fs-body);
+  line-height: 1.333;
+}
+
+.home-intro__affiliation {
+  margin-top: calc(52 * var(--u));
+  line-height: var(--lh-body);
+}
+
+.home-intro__email {
+  margin-top: calc(59 * var(--u));
+  line-height: var(--lh-tight);
+}
+.home-intro__email a {
+  color: var(--color-link);
+  text-decoration: underline;
+}
+.home-intro__email a:hover {
+  color: var(--color-accent);
+}
+
+.home-intro__pills {
+  grid-area: pills;
+  margin-top: calc(61 * var(--u));
+}
+
+.home-intro__photo {
+  grid-area: photo;
+  width: calc(433 * var(--u));
+  margin-top: calc(10 * var(--u));
+}
+.home-intro__photo img {
+  width: 100%;
+  aspect-ratio: 433 / 577;
+  object-fit: cover;
+}
+
+.home-about {
+  margin-top: calc(80 * var(--u));
+}
+.home-about .section-title {
+  margin-bottom: calc(54 * var(--u));
+}
+
+.home-positions {
+  margin-top: calc(74 * var(--u));
+  padding-bottom: calc(38 * var(--u));
+}
+.home-positions .section-title {
+  line-height: var(--lh-body);
+  margin-bottom: calc(76 * var(--u));
+}
+.home-positions .timeline {
+  max-width: 1257px;
+}
+
+.home-awards {
+  padding-top: calc(35 * var(--u));
+  /* bottom: shared end-of-content spacing (layout.css) */
+}
+.home-awards .section-title {
+  line-height: var(--lh-body);
+  margin-bottom: calc(74 * var(--u));
+}
+.home-awards .timeline {
+  max-width: 1182px;
+}
+
+/* ---------- Mobile (< 768px): Figma mobile layout, readable sizes ---------- */
+@media (max-width: 767.98px) {
+  .home-intro {
+    grid-template-rows: none;
+    grid-template-areas:
+      "name   photo"
+      "role   photo"
+      "affil  photo"
+      "email  email"
+      "pills  pills";
+    column-gap: 16px;
+    padding-top: 24px;
+  }
+  /* Let the intro text items join the grid so the email can span full width */
+  .home-intro__text { display: contents; }
+  .home-intro__name { grid-area: name; }
+  .home-intro__role { grid-area: role; }
+  .home-intro__affiliation { grid-area: affil; }
+  .home-intro__email { grid-area: email; }
+  .home-intro__photo { grid-row: 1 / span 3; }
+  .home-intro__role {
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+  .home-intro__affiliation {
+    margin-top: 12px;
+    line-height: 1.6;
+  }
+  .home-intro__email {
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+  }
+  .home-intro__pills {
+    margin-top: 20px;
+  }
+  .home-intro__photo {
+    width: clamp(104px, 30vw, 160px);
+    margin-top: 4px;
+  }
+  .home-about {
+    margin-top: 48px;
+  }
+  .home-about .section-title {
+    margin-bottom: 12px;
+  }
+  .home-about .prose p {
+    line-height: 1.75;
+  }
+  .home-positions {
+    margin-top: 40px;
+    padding-bottom: 40px;
+  }
+  .home-positions .section-title,
+  .home-awards .section-title {
+    margin-bottom: 12px;
+  }
+  .home-awards {
+    padding-top: 32px;
+  }
+}
+
+/* =========================================================
+   404 page (uses the Home name and body text styles)
+   ========================================================= */
+.not-found {
+  padding-top: calc(75 * var(--u));
+}
+.not-found__title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-name);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-accent);
+}
+.not-found__text {
+  margin-top: calc(40 * var(--u));
+}
+.not-found__link {
+  margin-top: calc(20 * var(--u));
+}
+@media (max-width: 767.98px) {
+  .not-found {
+    padding-top: 24px;
+  }
+  .not-found__text {
+    margin-top: 12px;
+  }
+  .not-found__link {
+    margin-top: 8px;
+  }
+}
+
+/* =========================================================
+   Shared: sub-section heading used on Students / Outreach
+   (Figma: Inter ExtraBold 20, burgundy, mixed case)
+   ========================================================= */
+.subsection-title {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-extrabold);
+  line-height: var(--lh-body);
+  color: var(--color-accent);
+}
+.on-accent .subsection-title {
+  color: var(--color-text-inverse);
+}
+
+/* =========================================================
+   Academic Career
+   ========================================================= */
+.career-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(485 * var(--u));
+  grid-template-areas:
+    "edu       photo"
+    "positions photo";
+  grid-template-rows: auto 1fr;
+  column-gap: calc(80 * var(--u));
+  padding-top: calc(92 * var(--u));
+  padding-bottom: calc(17 * var(--u));
+}
+.career-education { grid-area: edu; }
+.career-positions { grid-area: positions; }
+.career-photo {
+  grid-area: photo;
+  align-self: start;
+  margin-top: calc(15 * var(--u));
+}
+.career-photo img {
+  width: 100%;
+  aspect-ratio: 485 / 1092;
+  object-fit: cover;
+}
+
+.career-education .section-title,
+.career-positions .section-title {
+  line-height: var(--lh-body);
+}
+.career-education .section-title {
+  margin-bottom: calc(44 * var(--u));
+}
+.career-education .timeline {
+  max-width: calc((225 + 691) * var(--u));
+  row-gap: calc(30.66 * var(--u));      /* one empty line between entries */
+  line-height: var(--lh-ui);
+  font-weight: var(--fw-light);
+}
+.career-education .timeline__body {
+  text-align: justify;
+}
+.career-education .timeline__title {
+  display: inline;
+}
+.career-education .timeline__title--block {
+  display: block;
+}
+.career-positions {
+  margin-top: calc(63 * var(--u));
+}
+.career-positions .section-title {
+  margin-bottom: calc(49 * var(--u));
+}
+
+.career-awards {
+  padding-top: calc(11 * var(--u));
+  /* bottom: shared end-of-content spacing (layout.css) */
+}
+.career-awards .section-title {
+  line-height: var(--lh-body);
+  margin-bottom: calc(63 * var(--u));
+}
+.career-awards .bullets {
+  display: grid;
+  row-gap: calc(30.66 * var(--u));
+  max-width: calc(906 * var(--u));
+  min-width: min(100%, 560px);
+  font-weight: var(--fw-light);
+  line-height: var(--lh-ui);
+  text-align: justify;
+}
+
+@media (max-width: 1023.98px) {
+  .career-main {
+    grid-template-columns: minmax(0, 1fr) clamp(88px, 26vw, 150px);
+    grid-template-areas:
+      "edu       photo"
+      "positions positions";
+    grid-template-rows: auto auto;
+    column-gap: 16px;
+    padding-top: 28px;
+    padding-bottom: 36px;
+  }
+  .career-photo {
+    margin-top: 40px;
+  }
+  .career-education .section-title,
+  .career-positions .section-title {
+    margin-bottom: 12px;
+  }
+  .career-education .timeline {
+    grid-template-columns: 1fr;
+    row-gap: 16px;
+    line-height: 1.55;
+  }
+  .career-education .timeline__item {
+    grid-template-columns: 1fr;
+  }
+  .career-education .timeline__body {
+    text-align: left;
+  }
+  .career-positions {
+    margin-top: 36px;
+  }
+  .career-awards {
+    padding-top: 28px;
+  }
+  .career-awards .section-title {
+    margin-bottom: 16px;
+  }
+  .career-awards .bullets {
+    row-gap: 14px;
+    min-width: 0;
+    line-height: 1.6;
+    text-align: left;
+  }
+}
+
+/* =========================================================
+   Research & Publications
+   ========================================================= */
+.research-panels {
+  padding-top: calc(41 * var(--u));
+  /* bottom: shared end-of-content spacing (layout.css) */
+}
+.panel:focus-visible {
+  outline-offset: 8px;
+}
+.js .panel[hidden] {
+  display: none;
+}
+/* Before the tab script runs: show only the requested (or first) panel, no flash */
+.js:not(.tabs-ready) .research-panels:has(.panel:target) .panel:not(:target),
+.js:not(.tabs-ready) .research-panels:not(:has(.panel:target)) .panel:not(:first-child) {
+  display: none;
+}
+/* Without JavaScript all panels are shown one after another */
+.no-js .panel + .panel {
+  margin-top: 64px;
+}
+.panel__nojs-title {
+  display: none;
+}
+.no-js .panel__nojs-title {
+  display: block;
+  margin-bottom: 16px;
+}
+
+/* Screen 1: research interests */
+.interests {
+  max-width: 1116px;
+  font-weight: var(--fw-medium);
+}
+.interests-image {
+  max-width: calc(1201 * var(--u));
+  margin-top: calc(150 * var(--u));
+}
+.interests-image img {
+  aspect-ratio: 1201 / 711;
+  object-fit: cover;
+}
+
+/* Screen 2: publications */
+.profiles {
+  max-width: 1116px;
+  margin-bottom: calc(40 * var(--u));
+}
+.publications {
+  display: grid;
+  row-gap: calc(40 * var(--u));       /* one empty line between entries (Figma) */
+  max-width: 1116px;
+  counter-reset: none;
+}
+.publications li {
+  text-align: justify;
+}
+.publications .pub-num {
+  font-weight: var(--fw-bold);
+}
+
+/* Screen 3: external funding */
+.funding {
+  max-width: 592px;
+}
+.funding li {
+  text-align: justify;
+}
+.funding strong {
+  font-weight: var(--fw-bold);
+}
+
+/* Screen 4: long-term invitations */
+.invitations {
+  max-width: 993px;
+}
+
+/* Screen 5: editorial positions */
+.editorial .timeline {
+  max-width: calc(281 * var(--u) + 736px);
+}
+.editorial .timeline__item {
+  grid-template-columns: calc(281 * var(--u)) minmax(0, 1fr);
+}
+.editorial .timeline__date {
+  font-weight: var(--fw-bold);
+  color: var(--color-accent);
+}
+.editorial .timeline__body {
+  text-align: justify;
+}
+.editorial .timeline__body strong {
+  font-weight: var(--fw-bold);
+}
+.editorial-image {
+  max-width: calc(849 * var(--u));
+  margin-top: calc(105 * var(--u));
+  margin-left: calc(281 * var(--u));
+}
+.editorial-image img {
+  aspect-ratio: 849 / 711;
+  object-fit: cover;
+}
+
+@media (max-width: 767.98px) {
+  .research-panels {
+    padding-top: 24px;
+  }
+  .interests {
+    line-height: 1.6;
+  }
+  .interests li + li {
+    margin-top: 6px;
+  }
+  .interests-image {
+    margin-top: 32px;
+  }
+  .profiles {
+    margin-bottom: 20px;
+  }
+  .publications {
+    row-gap: 18px;
+    line-height: 1.6;
+  }
+  .publications li,
+  .funding li,
+  .editorial .timeline__body {
+    text-align: left;
+  }
+  .funding,
+  .invitations {
+    line-height: 1.6;
+  }
+  .funding li + li,
+  .invitations li + li {
+    margin-top: 8px;
+  }
+  .editorial .timeline__item {
+    grid-template-columns: 1fr;
+  }
+  .editorial-image {
+    margin-top: 32px;
+    margin-left: 0;
+  }
+}
+
+/* =========================================================
+   Students & Mentoring
+   ========================================================= */
+.students-graduate {
+  padding-top: calc(63 * var(--u));
+}
+.students-graduate .subsection-title {
+  margin-bottom: calc(72 * var(--u));
+}
+.students-photo {
+  margin-top: calc(73 * var(--u));
+}
+.students-photo img {
+  aspect-ratio: 1486 / 991;
+  object-fit: cover;
+}
+.students-undergrad {
+  margin-top: calc(74 * var(--u));
+}
+.students-postdoc {
+  margin-top: calc(44 * var(--u));
+}
+.students-undergrad .subsection-title {
+  margin-bottom: calc(36 * var(--u));
+}
+.students-postdoc .subsection-title {
+  margin-bottom: calc(54 * var(--u));
+}
+.students-undergrad .timeline,
+.students-postdoc .timeline {
+  max-width: calc((225 + 392) * var(--u));
+}
+.students-undergrad .timeline__name,
+.students-postdoc .timeline__name {
+  font-weight: var(--fw-semibold);
+}
+.students-photo--last {
+  margin-top: calc(87 * var(--u));
+}
+
+@media (max-width: 767.98px) {
+  .students-graduate {
+    padding-top: 28px;
+  }
+  .students-graduate .subsection-title,
+  .students-undergrad .subsection-title,
+  .students-postdoc .subsection-title {
+    margin-bottom: 12px;
+  }
+  .students-photo {
+    margin-top: 20px;
+  }
+  .students-undergrad {
+    margin-top: 32px;
+  }
+  .students-postdoc {
+    margin-top: 32px;
+  }
+  /* Figma mobile: the last photo runs edge to edge above the footer */
+  .students-photo--last {
+    margin-top: 32px;
+    margin-inline: calc(var(--gutter) * -1);
+  }
+}
+
+/* =========================================================
+   Outreach & Programs
+   ========================================================= */
+.outreach-activities {
+  padding-top: calc(62 * var(--u));
+  padding-bottom: calc(38 * var(--u));
+}
+.outreach-activities .subsection-title {
+  margin-bottom: calc(40 * var(--u));
+}
+.outreach-list {
+  max-width: 1088px;
+}
+.outreach-list li {
+  text-align: justify;
+}
+.reu {
+  padding-top: calc(30 * var(--u));
+  /* bottom: shared end-of-content spacing (layout.css) */
+}
+.reu .subsection-title {
+  margin-bottom: calc(40 * var(--u));
+}
+.reu-list {
+  max-width: 1088px;
+  font-weight: var(--fw-regular);
+}
+.reu-list li {
+  text-align: justify;
+}
+.reu-url {
+  font-style: italic;
+}
+
+@media (max-width: 767.98px) {
+  .outreach-activities {
+    padding-top: 28px;
+    padding-bottom: 36px;
+  }
+  .outreach-activities .subsection-title,
+  .reu .subsection-title {
+    margin-bottom: 12px;
+  }
+  .outreach-list,
+  .reu-list {
+    line-height: 1.6;
+  }
+  .outreach-list li + li,
+  .reu-list li + li {
+    margin-top: 8px;
+  }
+  .outreach-list li,
+  .reu-list li {
+    text-align: left;
+  }
+  .reu {
+    padding-top: 28px;
+  }
+}

@@ -1,0 +1,317 @@
+/* Reusable content components */
+
+/* ---------- Section heading (ABOUT, POSITIONS, ...) ---------- */
+.section-title {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-ui);
+  color: var(--color-accent);
+  letter-spacing: 0;
+}
+.on-accent .section-title {
+  color: var(--color-text-inverse);
+}
+
+/* ---------- Body copy ---------- */
+.prose {
+  max-width: 1100px;   /* Figma text box 1088px + browser/Figma glyph-width difference */
+}
+.prose p {
+  text-align: justify;
+  hyphens: manual;
+}
+
+/* ---------- Timeline: date column + entry ---------- */
+.timeline {
+  display: grid;
+  row-gap: 0;
+}
+.timeline__item {
+  display: grid;
+  grid-template-columns: var(--date-col) minmax(0, 1fr);
+  align-items: start;
+}
+.timeline__date {
+  font-weight: var(--fw-light);
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+}
+.timeline__title {
+  display: block;
+  font-weight: var(--fw-semibold);
+}
+.timeline__detail {
+  display: block;
+  font-weight: var(--fw-light);
+}
+.timeline--light .timeline__date,
+.timeline--light .timeline__text {
+  font-weight: var(--fw-light);
+}
+
+/* ---------- Pills (academic titles on Home) ---------- */
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(6 * var(--u)) calc(8 * var(--u));
+  max-width: 680px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: calc(53 * var(--u));
+  padding: calc(13 * var(--u)) calc(24 * var(--u));
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  font-size: var(--fs-body);
+  line-height: var(--lh-tight);
+  white-space: nowrap;
+}
+
+/* ---------- Burgundy band ---------- */
+.band {
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
+}
+
+/* ---------- Bullet list (• item) ---------- */
+.bullets > li {
+  position: relative;
+  padding-left: 0.75em;
+}
+.bullets > li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+}
+
+/* ---------- Inline text links (publications, announcements, URLs) ---------- */
+.text-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  overflow-wrap: anywhere;
+}
+.text-link:hover {
+  color: var(--color-accent);
+}
+.on-accent .text-link:hover {
+  color: var(--color-text-inverse);
+  text-decoration-thickness: 2px;
+}
+
+/* ---------- Content image ---------- */
+.content-image img {
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Tabs (Research page) ---------- */
+.tabs-bar {
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
+}
+.tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: calc(1379 * var(--u));   /* Figma: tabs span x=121..1500 */
+  min-height: calc(108 * var(--u));
+  margin: 0;
+  padding: 0;
+}
+.tab {
+  display: inline-block;
+  padding: 6px 0;
+  color: var(--color-text-inverse);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-ui);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.35em;
+  white-space: nowrap;
+}
+.tab:hover {
+  color: var(--color-text-inverse);
+  text-decoration-color: currentColor;
+}
+.tab[aria-selected="true"] {
+  font-weight: var(--fw-extrabold);
+}
+.tab[aria-selected="true"]:hover {
+  text-decoration-color: transparent;
+}
+.tab:focus-visible {
+  outline-color: var(--color-focus-inverse);
+}
+
+/* 1280-1439px: body-size labels, so let the row use the full content width
+   (the proportional Figma cap would squeeze the gaps to ~20px). */
+@media (min-width: 1280px) and (max-width: 1439.98px) {
+  .tabs {
+    max-width: none;
+  }
+}
+
+/* 768-1279px: keep ONE horizontal row (Figma). Labels stay on one line;
+   the text scales down moderately (never below 14px) and the row spans
+   the content width with at least 24px between tabs. */
+@media (min-width: 768px) and (max-width: 1279.98px) {
+  .tabs {
+    max-width: none;
+    gap: 24px;
+  }
+  .tab {
+    font-size: clamp(14px, calc(1.65vw - 2.5px), var(--fs-body));
+  }
+}
+
+/* Reserve the ExtraBold width of every label so the row does not shift
+   when the active tab changes (the bold copy is invisible and 0px tall). */
+.tab::after {
+  content: attr(data-label);
+  content: attr(data-label) / "";   /* hidden from screen readers */
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: var(--fw-extrabold);
+  pointer-events: none;
+  speak: never;
+}
+
+/* Below 991px: two rows (3 + 2 tabs). One row of single-line labels needs
+   837px. Each row is a flex line with justify-content: space-between, so the
+   VISIBLE space between the labels themselves is equal within a row. */
+@media (max-width: 990.98px) {
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;     /* labels aligned at the top of the row */
+    row-gap: 4px;                /* applied twice around the 0px break line = 8px */
+    column-gap: 12px;            /* minimum space; never overlap */
+    max-width: none;
+    min-height: 0;
+    padding-block: 10px;
+  }
+  /* Forced line break after the 3rd tab: a zero-height full-width flex item */
+  .tabs::after {
+    content: "";
+    flex-basis: 100%;
+    height: 0;
+    order: 1;
+  }
+  .tab:nth-child(-n+3) { order: 0; }
+  .tab:nth-child(n+4)  { order: 2; }
+  .tab {
+    padding: 2px 0;
+    font-size: var(--fs-small);
+    white-space: nowrap;
+  }
+}
+/* Phones: each label only as wide as its longest word (two-line labels).
+   Row 1: Research Interests | Publications | External Funding
+   Row 2: Long-Term Invitations | Editorial Positions | (empty)
+   A 3-column grid whose columns are sized by the ROW 1 labels only and
+   spread with space-between, so row 1 keeps the even visible spacing and
+   row 2 starts exactly under columns 1 and 2. */
+@media (max-width: 767.98px) {
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    justify-items: start;
+    align-items: start;
+    column-gap: 12px;
+    row-gap: 8px;
+  }
+  .tabs::after {
+    display: none;               /* no line-break helper needed in grid */
+  }
+  .tab {
+    order: 0;
+    width: min-content;
+    white-space: normal;
+  }
+  /* Row 2 tabs keep their natural width but do not widen the columns
+     (negative margin removes them from the column-size calculation). */
+  .tab:nth-child(n+4) {
+    margin-right: -120px;
+  }
+}
+/* Very small phones (< 360px): let row 2 widen the columns too, so a bold
+   "LONG-TERM INVITATIONS" can never touch "EDITORIAL POSITIONS". */
+@media (max-width: 359.98px) {
+  .tab:nth-child(n+4) {
+    margin-right: 0;
+  }
+}
+
+/* ---------- Student cards ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: calc(11 * var(--u)) calc(17 * var(--u));
+}
+.card {
+  min-height: calc(94 * var(--u));
+  padding: calc(8 * var(--u)) calc(20 * var(--u));
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  line-height: 1.9;
+}
+.card__name {
+  display: block;
+  font-weight: var(--fw-extrabold);
+}
+.card__meta {
+  display: block;
+  font-weight: var(--fw-light);
+}
+@media (max-width: 1023.98px) {
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+@media (max-width: 767.98px) {
+  .card {
+    min-height: 0;
+    padding: 6px 12px;
+    line-height: 1.5;
+    font-size: var(--fs-small);
+  }
+}
+@media (max-width: 359.98px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767.98px) {
+  .prose p {
+    text-align: left;
+  }
+  .timeline {
+    row-gap: 10px;
+  }
+  .timeline__item {
+    grid-template-columns: 7.25em minmax(0, 1fr);
+    column-gap: 8px;
+    line-height: 1.55;
+  }
+  .pills {
+    gap: 8px;
+    max-width: none;
+  }
+  .pill {
+    min-height: 0;
+    padding: 4px 12px;
+    font-size: var(--fs-small);
+    white-space: normal;
+  }
+}
